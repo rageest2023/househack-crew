@@ -1,0 +1,46 @@
+[project]
+name = "househack-crew"
+version = "1.0.0"
+description = "A research pipeline that finds, checks and scores 2-4 unit homes for FHA house hacking, with any LLM."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Remone Ewing" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[anthropic,google-genai]>=1.15.54,<2",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Only for providers CrewAI does not support natively (Groq, Mistral, Together, ...)
+litellm = ["crewai[litellm]"]
+azure = ["crewai[azure-ai-inference]"]
+bedrock = ["crewai[bedrock]"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+househack = "househack_crew.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/househack_crew"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S"]
+ignore = ["S310", "S101"]  # S310: every URL opened is a constant https endpoint or the user's own setting
+
+[tool.ruff.lint.per-file-ignores]
+"src/househack_crew/dashboard.py" = ["E501"]  # inline CSS and HTML
+"src/househack_crew/demo.py" = ["E501"]

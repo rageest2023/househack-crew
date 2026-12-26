@@ -1,0 +1,21 @@
+# Copy this file to config/markets/your-market.yaml, replace every value,
+# then run: househack scan --market your-market
+name: Your market
+checked_on: 2026-01-01        # the day you last checked the figures below
+
+search_areas:
+  - Your City ST
+
+price_per_unit_bands: [150000, 200000, 250000]   # earns 15, 12 and 8 points
+
+jurisdictions:
+  - name: Your City ST
+    state: ST                 # two letters
+    # cities: [Your City]     # leave out to match the whole state
+    property_tax_pct: 1.0     # yearly tax as a percent of price, all layers combined
+    rents_by_bedroom: {1: 1000, 2: 1300, 3: 1600}
+    rents_basis: Say where these rents came from, such as HUD Fair Market Rents (https://www.huduser.gov/portal/datasets/fmr.html)
+    # fha_loan_limits: {2: 711900, 3: 860525, 4: 1069475}   # https://entp.hud.gov/idapp/html/hicostlook.cfm
+    rules:
+      - text: One landlord rule a buyer here should know.
+        source: https://example.gov/

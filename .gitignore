@@ -1,0 +1,17 @@
+# secrets and personal settings
+.env
+.env.*
+!.env.example
+config/buyer.yaml
+# generated output can contain your finances
+output/
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

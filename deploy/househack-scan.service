@@ -1,0 +1,15 @@
+[Unit]
+Description=HouseHack Crew property scan
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=househack
+WorkingDirectory=/opt/househack/app
+ExecStart=/opt/househack/app/.venv/bin/househack scan
+TimeoutStartSec=30min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full

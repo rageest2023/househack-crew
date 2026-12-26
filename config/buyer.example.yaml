@@ -1,0 +1,26 @@
+# Copy to config/buyer.yaml and enter your own numbers.
+# config/buyer.yaml is git-ignored, so your finances stay off GitHub.
+# The figures below are made up.
+
+current_monthly_rent: 2500
+max_cash: 60000            # everything you can use: down payment, closing costs, prepaids and reserves
+min_owner_bedrooms: 1      # smallest unit you would live in
+min_price: 400000
+max_price: 800000
+
+loan:
+  down_payment_pct: 3.5
+  interest_rate_pct: 7.21  # Freddie Mac 30-year average, Dec 24 2026. Replace with your lender's quote.
+  term_years: 30
+  closing_cost_pct: 3.0    # planning estimate; ask your lender for a Loan Estimate
+  prepaid_months: 3        # months of tax and insurance collected at closing
+
+operating:
+  vacancy_pct: 5.0
+  maintenance_per_unit: 150
+  annual_insurance: 2400   # planning estimate; get a landlord-policy quote
+  annual_appreciation_pct: 2.0
+
+report:
+  research_top_n: 3        # how many leads get neighborhood research
+  shortlist_score: 65

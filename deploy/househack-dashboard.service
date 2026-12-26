@@ -1,0 +1,16 @@
+[Unit]
+Description=HouseHack Crew dashboard (this server only)
+After=network.target
+
+[Service]
+User=househack
+WorkingDirectory=/opt/househack/app
+ExecStart=/opt/househack/app/.venv/bin/househack dashboard
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

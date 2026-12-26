@@ -1,0 +1,77 @@
+# Example market: Washington DC and nearby Maryland counties.
+# To add your own market, copy TEMPLATE.yaml. No Python changes are needed.
+name: Washington DC and Maryland
+checked_on: 2026-12-26
+
+search_areas:
+  - Washington DC
+  - Prince George's County MD
+  - Montgomery County MD
+  - Anne Arundel County MD
+  - Howard County MD
+
+# Price per unit that earns 15, 12 and 8 points. Set these for your market.
+price_per_unit_bands: [175000, 200000, 250000]
+
+# The first jurisdiction that matches the listing's state and city is used.
+# Leave `cities` out to match the whole state.
+#
+# rents_by_bedroom: monthly rent per unit.
+# property_tax_pct: yearly tax as a percent of price. Towns can add their own rate.
+jurisdictions:
+  - name: Washington DC
+    state: DC
+    property_tax_pct: 0.85   # https://otr.cfo.dc.gov/page/real-property-tax-rates
+    rents_by_bedroom: {1: 1800, 2: 2400, 3: 2800}
+    rents_basis: Planning estimates from the original project, not survey data. Replace with local comps.
+    fha_loan_limits: {2: 1642875, 3: 1985850, 4: 2468025}   # 2027 high-cost ceiling
+    rules:
+      - text: Rent control does not apply to a natural person who owns four or fewer rental units in DC, but every rental unit must still be registered.
+        source: https://dhcd.dc.gov/rentcontrol
+      - text: Tenants may have purchase rights when a building sells (TOPA). Since December 31 2025, some buildings with fewer than four units are exempt. Confirm how the seller handled it before you make an offer.
+        source: https://dhcd.dc.gov/sites/default/files/dc/sites/dhcd/service_content/attachments/2026-01-26-%20RENTAL%20ACT%20%28FAQ%29.pdf
+
+  - name: Prince George's County MD
+    state: MD
+    cities: [Hyattsville, Riverdale, Riverdale Park, Mount Rainier, Brentwood, North Brentwood, Bladensburg,
+             College Park, Greenbelt, Bowie, Upper Marlboro, Capitol Heights, District Heights, Suitland,
+             Temple Hills, Oxon Hill, Fort Washington, Clinton, Lanham, Beltsville, Landover, Cheverly]
+    property_tax_pct: 1.486   # FY2026 county 1.374 (including special rates) + state 0.112
+    rents_by_bedroom: {1: 1400, 2: 1650, 3: 1900}
+    rents_basis: Planning estimates from the original project, not survey data. Replace with local comps.
+    fha_loan_limits: {2: 1642875, 3: 1985850, 4: 2468025}
+    rules:
+      - text: Rent stabilization has exemptions, including a two-unit building where the owner lives in one unit, and individuals who own five or fewer rental units in the county.
+        source: https://princegeorgescountymd.gov/departments-offices/news-events/news/permanent-rent-stabilization-and-protection-act-prsa
+      - &md_deposit
+        text: Maryland caps most security deposits at one month's rent for leases signed since October 1 2024.
+        source: https://www.mdrealtor.org/news/one-month-max-marylands-new-security-deposit-law
+
+  - name: Montgomery County MD
+    state: MD
+    cities: [Silver Spring, Takoma Park, Bethesda, Rockville, Gaithersburg, Germantown, Wheaton, Kensington,
+             Chevy Chase, Olney, Potomac, Damascus, Poolesville, Burtonsville]
+    property_tax_pct: 1.151   # FY2026 county 1.0392 (including special rates) + state 0.112
+    rents_by_bedroom: {1: 1700, 2: 2100, 3: 2500}
+    rents_basis: Planning estimates from the original project, not survey data. Replace with local comps.
+    fha_loan_limits: {2: 1642875, 3: 1985850, 4: 2468025}
+    rules:
+      - text: Rent stabilization has exemptions, including individuals who own two or fewer rental units in the county.
+        source: https://montgomerycountymd.gov/DHCA/Tenants/exemptions.html
+      - *md_deposit
+
+  - name: Anne Arundel County MD
+    state: MD
+    cities: [Annapolis, Glen Burnie, Odenton, Severna Park, Severn, Pasadena, Arnold, Edgewater, Crofton, Gambrills]
+    property_tax_pct: 1.089   # FY2026 county 0.977 + state 0.112
+    rents_by_bedroom: {1: 1625, 2: 2006, 3: 2509}
+    rents_basis: HUD FY2027 Fair Market Rent for the Baltimore metro. Includes utilities.
+    rules: [*md_deposit]
+
+  - name: Howard County MD
+    state: MD
+    cities: [Columbia, Ellicott City, Elkridge, Savage, Jessup, Clarksville, Fulton]
+    property_tax_pct: 1.362   # FY2026 county 1.250 (including special rates) + state 0.112
+    rents_by_bedroom: {1: 1625, 2: 2006, 3: 2509}
+    rents_basis: HUD FY2027 Fair Market Rent for the Baltimore metro. Includes utilities.
+    rules: [*md_deposit]
